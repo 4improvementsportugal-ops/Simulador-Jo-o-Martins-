@@ -4,10 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Diagnóstico de Venda · João Martins</title>
+<link rel="canonical" href="https://consultorjoaomartins.com/">
 <meta name="description" content="Descubra em 2 minutos o que está a travar a venda da sua casa e quanto tempo vai realmente demorar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <script>
   /* 
@@ -57,11 +58,11 @@
     margin:0;
     background:var(--cor-fundo);
     color:var(--cor-texto);
-    font-family:'Gotham','Poppins',system-ui,sans-serif;
+    font-family:'Montserrat',system-ui,sans-serif;
     line-height:1.5;
     -webkit-font-smoothing:antialiased;
   }
-  h1,h2,h3{font-family:'Gotham','Poppins',system-ui,sans-serif;margin:0;}
+  h1,h2,h3{font-family:'Montserrat',system-ui,sans-serif;margin:0;}
   p{margin:0;}
   button{font-family:inherit;}
   img{max-width:100%;display:block;}
@@ -108,13 +109,19 @@
     gap:18px;
   }
   .marca{
-    display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:10px;width:100%;
-    font-family:'Gotham','Poppins',system-ui,sans-serif;font-weight:700;font-size:16px;
-    letter-spacing:.01em;
+    display:flex;flex-direction:column;align-items:center;width:100%;
   }
-  .marca-ponto{
-    width:9px;height:9px;border-radius:50%;background:var(--cor-destaque);
-    justify-self:end;
+  .marca-topo{
+    display:flex;align-items:center;justify-content:center;gap:9px;
+  }
+  .marca-nome{
+    font-family:'Montserrat',system-ui,sans-serif;font-weight:700;font-size:19px;
+    letter-spacing:.01em;white-space:nowrap;
+  }
+  .marca-subtitulo{
+    font-family:'Montserrat',system-ui,sans-serif;font-weight:500;
+    color:var(--cor-texto-suave);letter-spacing:.03em;
+    margin-top:3px;white-space:nowrap;
   }
 
 
@@ -284,8 +291,7 @@
   .cookie-botoes button{
     border-radius:999px;padding:10px 18px;font-size:13px;font-weight:600;cursor:pointer;border:none;
   }
-  .cookie-aceitar{background:#fff;color:var(--cor-destaque);}
-  .cookie-recusar{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5)!important;}
+  .cookie-entendi{background:#fff;color:var(--cor-destaque);}
 </style>
 </head>
 <body>
@@ -293,7 +299,29 @@
 <section class="hero" id="hero">
   <div class="hero-inner">
     <div class="hero-texto">
-      <div class="marca"><span class="marca-ponto" aria-hidden="true"></span>João Martins</div>
+      <div class="marca">
+        <div class="marca-topo">
+          <span class="marca-nome" id="marca-nome">João Martins</span>
+        </div>
+        <span class="marca-subtitulo" id="marca-subtitulo">Consultor Imobiliário</span>
+      </div>
+      <script>
+        (function(){
+          var nome = document.getElementById('marca-nome');
+          var sub = document.getElementById('marca-subtitulo');
+          if(!nome || !sub) return;
+          var alvo = nome.getBoundingClientRect().width;
+          var tamanho = 12; // ponto de partida em px
+          sub.style.fontSize = tamanho + 'px';
+          // aumenta até quase encaixar na largura do nome, sem ultrapassar
+          for(var i = 0; i < 60; i++){
+            var atual = sub.getBoundingClientRect().width;
+            if(atual >= alvo - 1) break;
+            tamanho += 0.5;
+            sub.style.fontSize = tamanho + 'px';
+          }
+        })();
+      </script>
       <h1 style="margin-top:20px;">A sua casa está pronta para vender?<em>Ou vai ficar meses parada à espera?</em></h1>
       <p class="hero-sub">Descubra em 2 minutos se há documentos, decisões ou detalhes do processo a atrasar a venda da sua casa.</p>
       <div class="hero-selos" role="list">
@@ -342,8 +370,8 @@
       </div>
 
       <div class="grupo campo" data-campo="localizacao">
-        <label class="grupo-label" for="input-localizacao">Localização (concelho e freguesia)</label>
-        <input type="text" id="input-localizacao" placeholder="ex: Cascais, São Domingos de Rana">
+        <label class="grupo-label" for="input-localizacao">Localização</label>
+        <input type="text" id="input-localizacao" placeholder="ex: Cascais">
         <p class="msg-erro">Escreva a localização do imóvel.</p>
       </div>
     </div>
@@ -466,11 +494,10 @@
   </div>
 </section>
 
-<div class="cookie-banner" id="cookie-banner" hidden role="dialog" aria-label="Preferências de cookies">
-  <p>Usamos cookies de publicidade para medir os resultados desta campanha. Pode aceitar ou recusar sem afetar o seu diagnóstico.</p>
+<div class="cookie-banner" id="cookie-banner" hidden role="dialog" aria-label="Aviso de cookies">
+  <p>Este site utiliza cookies de publicidade para medir os resultados desta campanha.</p>
   <div class="cookie-botoes">
-    <button type="button" class="cookie-recusar" id="cookie-recusar">Recusar</button>
-    <button type="button" class="cookie-aceitar" id="cookie-aceitar">Aceitar</button>
+    <button type="button" class="cookie-entendi" id="cookie-entendi">Entendi</button>
   </div>
 </div>
 
@@ -537,7 +564,8 @@
           A[nome] = valor;
 
           if(nome === 'tipo'){
-            if(valor === 'terreno'){
+            var semTipologia = (valor === 'terreno' || valor === 'outro');
+            if(semTipologia){
               grupoTipologia.hidden = true;
               A.tipologia = '';
               grupoTipologia.querySelectorAll('.opcao-btn').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
@@ -832,20 +860,15 @@
 
   /*  banner de consentimento  */
   var banner = document.getElementById('cookie-banner');
-  var btnAceitar = document.getElementById('cookie-aceitar');
-  var btnRecusar = document.getElementById('cookie-recusar');
+  var btnEntendi = document.getElementById('cookie-entendi');
 
   if(!temConsentimento()){
     banner.hidden = false;
   }
-  btnAceitar.addEventListener('click', function(){
+  btnEntendi.addEventListener('click', function(){
     try{ localStorage.setItem(CHAVE_CONSENTIMENTO, 'aceite'); }catch(e){}
     banner.hidden = true;
     carregarPixel();
-  });
-  btnRecusar.addEventListener('click', function(){
-    try{ localStorage.setItem(CHAVE_CONSENTIMENTO, 'recusado'); }catch(e){}
-    banner.hidden = true;
   });
 
 })();

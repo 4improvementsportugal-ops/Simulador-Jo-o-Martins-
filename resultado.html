@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>O seu diagnóstico · João Martins</title>
 <meta name="robots" content="noindex">
+<link rel="canonical" href="https://consultorjoaomartins.com/resultado.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <script>
   /* 
@@ -71,10 +72,10 @@
   *,*::before,*::after{box-sizing:border-box;}
   body{
     margin:0;background:var(--cor-fundo);color:var(--cor-texto);
-    font-family:'Gotham','Poppins',system-ui,sans-serif;line-height:1.55;
+    font-family:'Montserrat',system-ui,sans-serif;line-height:1.55;
     -webkit-font-smoothing:antialiased;
   }
-  h1,h2,h3{font-family:'Gotham','Poppins',system-ui,sans-serif;margin:0;}
+  h1,h2,h3{font-family:'Montserrat',system-ui,sans-serif;margin:0;}
   p{margin:0;}
   a{color:inherit;}
   :focus-visible{outline:3px solid var(--cor-destaque);outline-offset:3px;}
@@ -88,7 +89,7 @@
   }
   .cabecalho-eyebrow{font-size:13px;color:#cfcac0;font-weight:600;letter-spacing:.02em;}
   .cabecalho-tempo{
-    font-family:'Gotham','Poppins',system-ui,sans-serif;font-weight:700;
+    font-family:'Montserrat',system-ui,sans-serif;font-weight:700;
     font-size:clamp(34px,9vw,54px);line-height:1.05;margin-top:10px;
   }
   .cabecalho-nota{font-size:16px;color:#e8e4da;margin-top:12px;max-width:44ch;margin-left:auto;margin-right:auto;}
@@ -132,6 +133,10 @@
     letter-spacing:.03em;color:var(--vermelho);background:#fbeceb;
     padding:3px 8px;border-radius:6px;
   }
+  .checklist-apoio{
+    margin-top:16px;padding-top:16px;border-top:1px solid var(--cor-linha);
+    font-size:13.5px;color:var(--cor-texto-suave);
+  }
 
   /* 4. TRAVÕES */
   .travao{
@@ -139,7 +144,7 @@
   }
   .travao:first-of-type{border-top:none;padding-top:0;}
   .travao-numero{
-    font-family:'Gotham','Poppins',system-ui,sans-serif;font-weight:700;font-size:20px;color:var(--cor-texto-suave);
+    font-family:'Montserrat',system-ui,sans-serif;font-weight:700;font-size:20px;color:var(--cor-texto-suave);
     flex-shrink:0;width:26px;
   }
   .travao-titulo{font-weight:600;font-size:14.5px;margin-bottom:3px;}
@@ -160,7 +165,7 @@
 
   /* 6. CTA */
   .cta-secao{background:var(--cor-destaque);color:#fff;padding:44px 20px;text-align:center;}
-  .cta-titulo{font-family:'Gotham','Poppins',system-ui,sans-serif;font-weight:700;font-size:clamp(24px,5.6vw,34px);margin-bottom:14px;}
+  .cta-titulo{font-family:'Montserrat',system-ui,sans-serif;font-weight:700;font-size:clamp(24px,5.6vw,34px);margin-bottom:14px;}
   .cta-nota{font-size:13.5px;color:#d8d3c7;max-width:46ch;margin:0 auto 26px;}
   .cta-botoes{display:flex;flex-direction:column;gap:10px;max-width:340px;margin:0 auto;}
   .cta-btn{
@@ -310,6 +315,13 @@
     listaChecklist.appendChild(item);
   });
 
+  if(faltam.length > 0){
+    var apoio = document.createElement('div');
+    apoio.className = 'checklist-apoio';
+    apoio.innerHTML = '<p>Existem documentos em falta. Não se preocupe, podemos ajudar a identificar, obter e tratar de toda a documentação necessária para a venda do imóvel.</p>';
+    document.querySelector('.checklist-card').appendChild(apoio);
+  }
+
   /* 4. TRAVÕES */
   var travoesLista = document.getElementById('travoes-lista');
   if(D.travoes && D.travoes.length){
@@ -362,9 +374,11 @@
 
   var tipoTexto = mapaTipo[A.tipo] || 'imóvel';
   var tipologiaTexto = mapaTipologia[A.tipologia] ? (' ' + mapaTipologia[A.tipologia]) : '';
-  var msg = 'Olá! Acabei de fazer o diagnóstico de venda. Tenho um(a) ' + tipoTexto + tipologiaTexto +
-            (A.localizacao ? (' em ' + A.localizacao) : '') +
-            '. O resultado indicou um prazo estimado de ' + D.tempoEstimado + '. Gostava de falar sobre os próximos passos.';
+  var msg = 'Olá João,\n\n' +
+            'Acabei de fazer o diagnóstico de venda para o meu ' + tipoTexto + tipologiaTexto +
+            (A.localizacao ? (' em ' + A.localizacao) : '') + '.\n\n' +
+            'O resultado indicou um prazo estimado de ' + D.tempoEstimado + ' para a venda do mesmo.\n\n' +
+            'Podemos agendar para falar sobre os próximos passos?';
   var whatsapp = document.getElementById('cta-whatsapp');
   whatsapp.href = 'https://wa.me/351930410082?text=' + encodeURIComponent(msg);
 
