@@ -259,7 +259,14 @@
   var dados = JSON.parse(bruto);
   var A = dados.A, D = dados.D;
 
-  var mapaTipo = {apartamento:'Apartamento', moradia:'Moradia', terreno:'Terreno', outro:'Outro'};
+  var mapaTipo = {
+    apartamento:{nome:'Apartamento', genero:'m'},
+    moradia:{nome:'Moradia', genero:'f'},
+    terreno:{nome:'Terreno', genero:'m'},
+    loja:{nome:'Loja', genero:'f'},
+    escritorio:{nome:'Escritório', genero:'m'},
+    outro:{nome:'imóvel', genero:'m'}
+  };
   var mapaTipologia = {t0t1:'T0/T1', t2:'T2', t3:'T3', t4mais:'T4+'};
 
   var primeiroNome = (A.nome || '').trim().split(/\s+/)[0] || '';
@@ -372,10 +379,12 @@
     document.querySelector('.cta-nota').textContent = 'Vamos entrar em contacto consigo nas próximas 48 horas para marcar a avaliação presencial.';
   }
 
-  var tipoTexto = mapaTipo[A.tipo] || 'imóvel';
+  var infoTipo = mapaTipo[A.tipo] || {nome:'imóvel', genero:'m'};
+  var tipoTexto = infoTipo.nome;
+  var artigo = infoTipo.genero === 'f' ? 'a' : 'o';
   var tipologiaTexto = mapaTipologia[A.tipologia] ? (' ' + mapaTipologia[A.tipologia]) : '';
   var msg = 'Olá João,\n\n' +
-            'Acabei de fazer o diagnóstico de venda para o meu ' + tipoTexto + tipologiaTexto +
+            'Acabei de fazer o diagnóstico de venda para ' + artigo + ' ' + tipoTexto + tipologiaTexto +
             (A.localizacao ? (' em ' + A.localizacao) : '') + '.\n\n' +
             'O resultado indicou um prazo estimado de ' + D.tempoEstimado + ' para a venda do mesmo.\n\n' +
             'Podemos agendar para falar sobre os próximos passos?';
